@@ -1,0 +1,59 @@
+# Computer keyboard: notes for AI agents
+
+One adjustable full-size computer keyboard for Blender, with 104 separate keys. `README.md` explains it to people. This file covers what you need to use or change it.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `Computer keyboard.blend` | One adjustable object |
+| `Computer keyboard - *.blend` | The ready-made ones, as plain meshes |
+| `source/computer_keyboard.py` | The node group. **This is the master** |
+| `source/build.py` | The ready-made list, and rebuilds every `.blend` here |
+| `asset.json` | The version. [Format](https://github.com/StoryUniverseStudio/asset-format) |
+
+## Use it from Python
+
+```python
+import bpy
+
+with bpy.data.libraries.load("Computer keyboard.blend", link=False) as (src, dst):
+    dst.objects = ["Computer keyboard"]
+keyboard = dst.objects[0]
+bpy.context.scene.collection.objects.link(keyboard)
+
+modifier = keyboard.modifiers["Computer keyboard"]
+ids = {s.name: s.identifier for s in modifier.node_group.interface.items_tree if s.item_type == "SOCKET" and s.in_out == "INPUT"}
+getattr(modifier.properties.inputs, ids["Slope"]).value = 0.13
+keyboard.update_tag()
+```
+
+## What to rely on
+
+- **Ready-made objects:** `Keyboard`, `Keyboard steep`.
+- **Origin:** on the table, under the middle. The front edge is towards -Y.
+- **The cable** starts at X 0, in the middle of the back edge.
+- **Material slots:** `Case`, `Keys`, `Trim`, `Lights`. **UVs:** `UVMap`, in metres. **Attributes:** `wear`, on points, 0 to 1.
+- Units are metres.
+
+## Known traps
+
+- **Objects in the shared files sit in a row,** so set the location after appending.
+- **The cable is separate.** [Computer cable](https://github.com/StoryUniverseStudio/computer-cable) fits.
+- **Changing Width or Depth** stretches the keys too.
+
+## Change it
+
+1. Edit `source/computer_keyboard.py`, or `READY_MADE` in `source/build.py`. New settings go last.
+2. Run `blender -b --factory-startup --python-exit-code 1 -P source/build.py`. It stops if any surface has gaps.
+3. Render it from above and from the side, and count the keys.
+4. Keep object names, setting names and origins the same, because other models depend on them. If one has to change, make it a new major version.
+
+## Rules for changes
+
+- Keep everything CC0. Only add textures or models that are CC0 themselves, and link each one in the readme.
+- Say in the readme that AI was used, and name the model.
+- Don't put personal details, private project names or folder paths in any file. Blender writes your folder path into every `.blend` it saves, so search the uncompressed file for it before committing.
+- Keep each file under 100 MB, which is GitHub's limit.
+- Add a line to **Versions** in the readme, change `version` in `asset.json`, and tag the release to match.
+- Keep the rest of `asset.json` true. After a rebuild, set each dependency to the version you built with. If you add or remove a texture, change `sources`.
