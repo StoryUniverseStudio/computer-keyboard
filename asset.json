@@ -1,23 +1,58 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "computer-keyboard",
   "title": "Computer keyboard",
   "description": "One adjustable full-size computer keyboard for Blender, with 104 separate keys.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/computer-keyboard",
-  "tags": [
-    "2000s",
-    "computer",
-    "electronics",
-    "keyboard",
-    "modern",
-    "office"
-  ],
+  "tags": ["2000s", "computer", "electronics", "keyboard", "modern", "office"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "keyboard", "name": "Keyboard", "offer": {"kind": "node_group", "name": "Computer keyboard"}, "settings": {"Seed": 1}},
+    {
+      "id": "keyboard-steep",
+      "name": "Keyboard steep",
+      "offer": {"kind": "node_group", "name": "Computer keyboard"},
+      "settings": {"Seed": 2, "Slope": 0.13}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Computer keyboard",
+        "kind": "node_group",
+        "file": "Computer keyboard.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.455, "min": 0.4, "max": 0.52},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.156, "min": 0.145, "max": 0.2},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.022, "min": 0.016, "max": 0.035, "description": "Of the case"},
+          {
+            "name": "Slope",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.075,
+            "min": 0.03,
+            "max": 0.16,
+            "description": "Raised at the back, on its feet"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Keys", "Trim", "Lights"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Computer keyboard", "kind": "object", "file": "Computer keyboard.blend"}
+    ]
   }
 }
